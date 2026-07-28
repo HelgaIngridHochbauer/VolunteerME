@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    
+    <!-- Soil -->
+    <path
+        android:fillColor="#8B4513"
+        android:pathData="M4,22L20,22C20,22 20,20 12,20C4,20 4,22 4,22Z" />
+    
+    <!-- Main tall bamboo stalk -->
+    <path
+        android:fillColor="#689F38"
+        android:pathData="M11,20L11,14C11,14 12,14 12,13C12,12 11,12 11,12L11,10C11,10 12,10 12,9C12,8 11,8 11,8L11,6C11,6 12,6 12,5C12,4 11,4 11,4L11,2C11,2 12,2 12,1C12,0 11,0 11,0" />
+    
+    <!-- Second shorter bamboo stalk -->
+    <path
+        android:fillColor="#7CB342"
+        android:pathData="M14,20L14,16C14,16 15,16 15,15C15,14 14,14 14,14L14,12C14,12 15,12 15,11C15,10 14,10 14,10L14,8" />
+    
+    <!-- Segment lines -->
+    <path
+        android:strokeColor="#33691E"
+        android:strokeWidth="0.5"
+        android:pathData="M11,12L11,14" />
+    
+    <path
+        android:strokeColor="#33691E"
+        android:strokeWidth="0.5"
+        android:pathData="M11,8L11,10" />
+    
+    <path
+        android:strokeColor="#33691E"
+        android:strokeWidth="0.5"
+        android:pathData="M11,4L11,6" />
+    
+    <path
+        android:strokeColor="#33691E"
+        android:strokeWidth="0.5"
+        android:pathData="M11,0L11,2" />
+    
+    <path
+        android:strokeColor="#33691E"
+        android:strokeWidth="0.5"
+        android:pathData="M14,14L14,16" />
+    
+    <path
+        android:strokeColor="#33691E"
+        android:strokeWidth="0.5"
+        android:pathData="M14,10L14,12" />
+    
+    <!-- Leaves -->
+    <path
+        android:fillColor="#8BC34A"
+        android:pathData="M11,0C11,0 10,-1 9,0C8,1 10,2 10,2" />
+    
+    <path
+        android:fillColor="#8BC34A"
+        android:pathData="M11,4C11,4 12,3 13,4C14,5 12,6 12,6" />
+    
+    <path
+        android:fillColor="#8BC34A"
+        android:pathData="M11,8C11,8 10,7 9,8C8,9 10,10 10,10" />
+    
+    <path
+        android:fillColor="#8BC34A"
+        android:pathData="M11,12C11,12 12,11 13,12C14,13 12,14 12,14" />
+    
+    <path
+        android:fillColor="#8BC34A"
+        android:pathData="M14,8C14,8 15,7 16,8C17,9 14,10 14,10" />
+</vector> 

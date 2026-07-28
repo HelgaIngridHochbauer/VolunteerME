@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="120dp"
+    android:viewportWidth="240"
+    android:viewportHeight="120">
+
+    <!-- Background -->
+    <path
+        android:fillColor="#D0DBBD"
+        android:pathData="M0,0h240v120h-240z" />
+
+    <!-- Bamboo Stalk 1 -->
+    <path
+        android:fillColor="#93A489"
+        android:pathData="M40,10L50,10L50,120L40,120z" />
+
+    <!-- Bamboo Joints 1 -->
+    <path
+        android:fillColor="#B2BFA5"
+        android:pathData="M38,30L52,30L52,34L38,34z" />
+    <path
+        android:fillColor="#B2BFA5"
+        android:pathData="M38,60L52,60L52,64L38,64z" />
+    <path
+        android:fillColor="#B2BFA5"
+        android:pathData="M38,90L52,90L52,94L38,94z" />
+
+    <!-- Bamboo Stalk 2 -->
+    <path
+        android:fillColor="#93A489"
+        android:pathData="M90,5L100,5L100,120L90,120z" />
+
+    <!-- Bamboo Joints 2 -->
+    <path
+        android:fillColor="#B2BFA5"
+        android:pathData="M88,25L102,25L102,29L88,29z" />
+    <path
+        android:fillColor="#B2BFA5"
+        android:pathData="M88,55L102,55L102,59L88,59z" />
+    <path
+        android:fillColor="#B2BFA5"
+        android:pathData="M88,85L102,85L102,89L88,89z" />
+
+    <!-- Bamboo Stalk 3 -->
+    <path
+        android:fillColor="#93A489"
+        android:pathData="M140,15L150,15L150,120L140,120z" />
+
+    <!-- Bamboo Joints 3 -->
+    <path
+        android:fillColor="#B2BFA5"
+        android:pathData="M138,35L152,35L152,39L138,39z" />
+    <path
+        android:fillColor="#B2BFA5"
+        android:pathData="M138,65L152,65L152,69L138,69z" />
+    <path
+        android:fillColor="#B2BFA5"
+        android:pathData="M138,95L152,95L152,99L138,99z" />
+
+    <!-- Bamboo Stalk 4 -->
+    <path
+        android:fillColor="#93A489"
+        android:pathData="M190,8L200,8L200,120L190,120z" />
+
+    <!-- Bamboo Joints 4 -->
+    <path
+        android:fillColor="#B2BFA5"
+        android:pathData="M188,28L202,28L202,32L188,32z" />
+    <path
+        android:fillColor="#B2BFA5"
+        android:pathData="M188,58L202,58L202,62L188,62z" />
+    <path
+        android:fillColor="#B2BFA5"
+        android:pathData="M188,88L202,88L202,92L188,92z" />
+
+    <!-- Leaf 1 -->
+    <path
+        android:fillColor="#93A489"
+        android:pathData="M50,20Q65,5 75,15Q85,25 70,30z" />
+
+    <!-- Leaf 2 -->
+    <path
+        android:fillColor="#93A489"
+        android:pathData="M100,40Q115,25 125,35Q135,45 120,50z" />
+
+    <!-- Leaf 3 -->
+    <path
+        android:fillColor="#93A489"
+        android:pathData="M150,25Q165,10 175,20Q185,30 170,35z" />
+
+    <!-- Leaf 4 -->
+    <path
+        android:fillColor="#93A489"
+        android:pathData="M30,70Q45,55 55,65Q65,75 50,80z" />
+</vector> 

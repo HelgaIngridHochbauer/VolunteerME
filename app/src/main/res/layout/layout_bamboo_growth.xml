@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/tv_bamboo_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Your Bamboo Garden"
+        android:textColor="@color/black"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/tv_bamboo_subtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Watch your bamboo grow as you volunteer!"
+        android:textColor="@color/text_secondary"
+        android:textSize="14sp"
+        app:layout_constraintTop_toBottomOf="@id/tv_bamboo_title"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/bamboo_container"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/tv_bamboo_subtitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Background soil -->
+        <View
+            android:id="@+id/view_soil"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:background="@color/sage_green_light"
+            android:alpha="0.5"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Bamboo plant at different growth stages -->
+        <ImageView
+            android:id="@+id/iv_bamboo_stage1"
+            android:layout_width="60dp"
+            android:layout_height="100dp"
+            android:src="@drawable/bamboo_stage1"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@id/view_soil"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:contentDescription="Bamboo stage 1" />
+
+        <ImageView
+            android:id="@+id/iv_bamboo_stage2"
+            android:layout_width="70dp"
+            android:layout_height="120dp"
+            android:src="@drawable/bamboo_stage2"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@id/view_soil"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:contentDescription="Bamboo stage 2" />
+
+        <ImageView
+            android:id="@+id/iv_bamboo_stage3"
+            android:layout_width="80dp"
+            android:layout_height="140dp"
+            android:src="@drawable/bamboo_stage3"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@id/view_soil"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:contentDescription="Bamboo stage 3" />
+
+        <ImageView
+            android:id="@+id/iv_bamboo_stage4"
+            android:layout_width="120dp"
+            android:layout_height="180dp"
+            android:src="@drawable/bamboo_stage4"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@id/view_soil"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:contentDescription="Bamboo stage 4" />
+
+        <!-- Panda that appears at max level -->
+        <ImageView
+            android:id="@+id/iv_panda_mascot"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:src="@drawable/panda_mascot"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@id/view_soil"
+            app:layout_constraintEnd_toStartOf="@id/iv_bamboo_stage4"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="Panda mascot" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <TextView
+        android:id="@+id/tv_bamboo_level_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Bamboo Level:"
+        android:textColor="@color/text_secondary"
+        android:textSize="14sp"
+        app:layout_constraintTop_toBottomOf="@id/bamboo_container"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/tv_bamboo_level"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="1"
+        android:textColor="@color/sage_green"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="@id/tv_bamboo_level_label"
+        app:layout_constraintStart_toEndOf="@id/tv_bamboo_level_label" />
+
+    <TextView
+        android:id="@+id/tv_bamboo_benefits"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Reach level 5 to earn a panda friend!"
+        android:textSize="12sp"
+        android:textColor="@color/text_tertiary"
+        app:layout_constraintTop_toBottomOf="@id/tv_bamboo_level_label"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout> 

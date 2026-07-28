@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    
+    <!-- Primary brand colors -->
+    <color name="sage_green">#B2BFA5</color>
+    <color name="sage_green_light">#D0DBBD</color>
+    <color name="sage_green_dark">#93A489</color>
+    <color name="dark_green">#3A5F0B</color>
+    
+    <!-- Complementary pastel colors -->
+    <color name="pastel_pink">#F8D0D2</color>
+    <color name="pastel_blue">#A8CEED</color>
+    <color name="pastel_yellow">#FFF2CC</color>
+    <color name="pastel_lavender">#D8C7FF</color>
+    
+    <!-- Neutral colors -->
+    <color name="background_light">#F5F7F2</color>
+    <color name="text_primary">#333333</color>
+    <color name="text_secondary">#666666</color>
+    <color name="divider">#E0E0E0</color>
+    
+    <!-- Additional colors -->
+    <color name="deep_blue">#1974D2</color>
+    
+    <!-- Brand Colors -->
+    <color name="primary">#558B2F</color>
+    <color name="primary_dark">#33691E</color>
+    <color name="accent">#8BC34A</color>
+    <color name="bamboo_green">#7CB342</color>
+    
+    <!-- Text Colors -->
+    <color name="text_tertiary">#9E9E9E</color>
+    
+    <!-- Other UI Colors -->
+    <color name="pending_yellow">#FFC107</color>
+    <color name="approved_green">#4CAF50</color>
+    <color name="rejected_red">#F44336</color>
+    <color name="fire_red">#E53935</color>
+</resources>
