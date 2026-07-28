@@ -26,7 +26,7 @@ import java.util.concurrent.Executors;
 public class AddManualCertificateActivity extends AppCompatActivity {
     private static final String TAG = "AddManualCertActivity";
 
-    private int userId;
+    private long userId;
     private TextInputEditText etCertificateTitle;
     private TextInputEditText etDescription;
     private TextInputEditText etHours;
@@ -48,7 +48,7 @@ public class AddManualCertificateActivity extends AppCompatActivity {
             setContentView(R.layout.activity_add_manual_certificate);
 
             // Get user ID from intent
-            userId = getIntent().getIntExtra("USER_ID", -1);
+            userId = getIntent().getLongExtra("USER_ID", -1);
             if (userId == -1) {
                 Log.e(TAG, "No user ID provided");
                 Toast.makeText(this, "Error: User ID not found", Toast.LENGTH_SHORT).show();

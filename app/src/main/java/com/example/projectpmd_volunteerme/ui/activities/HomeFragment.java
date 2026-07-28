@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.projectpmd_volunteerme.R;
 import com.example.projectpmd_volunteerme.data.db.AppDatabase;
+import com.example.projectpmd_volunteerme.data.model.User;
 import com.example.projectpmd_volunteerme.data.model.Volunteer;
 import com.example.projectpmd_volunteerme.data.model.VolunteeringActivity;
 import com.example.projectpmd_volunteerme.util.PreferenceManager;
@@ -125,32 +126,47 @@ public class HomeFragment extends Fragment {
      * Load user data from preferences or database
      */
     private void loadUserData() {
-        String userName = preferenceManager.getUserEmail();
-        
-        if (userName != null && !userName.isEmpty()) {
-            String[] parts = userName.split("@");
-            if (parts.length > 0) {
-                userName = parts[0]; // Use first part of email as name
-            }
-        } else {
-            userName = "Volunteer";
-        }
-        
-        // Set welcome message and user XP
-        tvUserName.setText(getString(R.string.welcome) + ", " + userName);
-        tvUserXp.setText(getString(R.string.profile_xp) + ": 2");
-        
-        // Set progress for XP
-        progressBamboo.setProgress(45);
+        tvUserName.setText(getString(R.string.welcome) + ", " + fallbackUserName());
 
-        // Get volunteer ID if user is a volunteer
         executorService.execute(() -> {
-            Volunteer volunteer = db.volunteerDao().getVolunteerByUserIdSync((int)userId);
+            User user = db.userDao().getUserByIdSync(userId);
+            Volunteer volunteer = db.volunteerDao().getVolunteerByUserIdSync((int) userId);
+
             if (volunteer != null) {
                 volunteerId = volunteer.getId();
-                requireActivity().runOnUiThread(this::loadPinnedActivities);
             }
+
+            if (!isAdded()) {
+                return;
+            }
+
+            requireActivity().runOnUiThread(() -> {
+                String displayName = (user != null && user.getFullName() != null && !user.getFullName().isEmpty())
+                        ? user.getFullName()
+                        : fallbackUserName();
+                tvUserName.setText(getString(R.string.welcome) + ", " + displayName);
+
+                if (volunteer != null) {
+                    tvUserXp.setText(getString(R.string.profile_xp) + ": " + volunteer.getBambooLevel());
+                    progressBamboo.setProgress(volunteer.getXpPoints() % 100);
+                    loadPinnedActivities();
+                } else {
+                    tvUserXp.setText("");
+                    progressBamboo.setProgress(0);
+                }
+            });
         });
+    }
+
+    /**
+     * Derives a display name from the stored email when the profile has no full name.
+     */
+    private String fallbackUserName() {
+        String email = preferenceManager.getUserEmail();
+        if (email == null || email.isEmpty()) {
+            return "Volunteer";
+        }
+        return email.split("@")[0];
     }
     
     /**

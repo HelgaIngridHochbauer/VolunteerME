@@ -1,6 +1,5 @@
 package com.example.projectpmd_volunteerme.data.db;
 
-import android.content.Context;
 import android.util.Log;
 
 import com.example.projectpmd_volunteerme.data.model.Certificate;
@@ -9,6 +8,7 @@ import com.example.projectpmd_volunteerme.data.model.User;
 import com.example.projectpmd_volunteerme.data.model.UserActivity;
 import com.example.projectpmd_volunteerme.data.model.VolunteeringActivity;
 import com.example.projectpmd_volunteerme.data.model.Volunteer;
+import com.example.projectpmd_volunteerme.util.PasswordHasher;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -28,8 +28,8 @@ public class DataSeeder {
     private final ExecutorService executorService;
     private final SimpleDateFormat dateFormat;
     
-    public DataSeeder(Context context) {
-        db = AppDatabase.getInstance(context);
+    public DataSeeder(AppDatabase database) {
+        db = database;
         executorService = Executors.newSingleThreadExecutor();
         dateFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
     }
@@ -79,7 +79,7 @@ public class DataSeeder {
         testVolunteer.setId(1);
         testVolunteer.setFullName("Test Volunteer");
         testVolunteer.setEmail("volunteer@test.com");
-        testVolunteer.setPassword("password");
+        testVolunteer.setPassword(PasswordHasher.hash("password"));
         testVolunteer.setPhone("123-456-7890");
         testVolunteer.setDateJoined(new Date());
         testVolunteer.setRole(User.ROLE_VOLUNTEER);
@@ -89,7 +89,7 @@ public class DataSeeder {
         testOrg.setId(2);
         testOrg.setFullName("Test Organization");
         testOrg.setEmail("org@test.com");
-        testOrg.setPassword("password");
+        testOrg.setPassword(PasswordHasher.hash("password"));
         testOrg.setPhone("987-654-3210");
         testOrg.setDateJoined(new Date());
         testOrg.setRole(User.ROLE_ORGANIZATION);
@@ -117,7 +117,7 @@ public class DataSeeder {
         User user1 = new User();
         user1.setFullName("John Doe");
         user1.setEmail("john.doe@example.com");
-        user1.setPassword("password123"); // In a real app, this would be hashed
+        user1.setPassword(PasswordHasher.hash("password123"));
         user1.setPhone("555-123-4567");
         user1.setDateJoined(dateFormat.parse("2023-01-15"));
         user1.setRole(User.ROLE_VOLUNTEER);
@@ -125,7 +125,7 @@ public class DataSeeder {
         User user2 = new User();
         user2.setFullName("Jane Smith");
         user2.setEmail("jane.smith@example.com");
-        user2.setPassword("password123");
+        user2.setPassword(PasswordHasher.hash("password123"));
         user2.setPhone("555-987-6543");
         user2.setDateJoined(dateFormat.parse("2023-02-28"));
         user2.setRole(User.ROLE_VOLUNTEER);
@@ -133,7 +133,7 @@ public class DataSeeder {
         User user3 = new User();
         user3.setFullName("Michael Johnson");
         user3.setEmail("michael.j@example.com");
-        user3.setPassword("password123");
+        user3.setPassword(PasswordHasher.hash("password123"));
         user3.setPhone("555-456-7890");
         user3.setDateJoined(dateFormat.parse("2023-03-10"));
         user3.setRole(User.ROLE_VOLUNTEER);
@@ -141,7 +141,7 @@ public class DataSeeder {
         User user4 = new User();
         user4.setFullName("Emily Wilson");
         user4.setEmail("emily.w@example.com");
-        user4.setPassword("password123");
+        user4.setPassword(PasswordHasher.hash("password123"));
         user4.setPhone("555-789-0123");
         user4.setDateJoined(dateFormat.parse("2023-01-05"));
         user4.setRole(User.ROLE_VOLUNTEER);
@@ -149,7 +149,7 @@ public class DataSeeder {
         User user5 = new User();
         user5.setFullName("David Chen");
         user5.setEmail("david.c@example.com");
-        user5.setPassword("password123");
+        user5.setPassword(PasswordHasher.hash("password123"));
         user5.setPhone("555-234-5678");
         user5.setDateJoined(dateFormat.parse("2023-04-20"));
         user5.setRole(User.ROLE_VOLUNTEER);
@@ -158,7 +158,7 @@ public class DataSeeder {
         User orgUser1 = new User();
         orgUser1.setFullName("Green Earth Initiative");
         orgUser1.setEmail("contact@greenearth.org");
-        orgUser1.setPassword("password123");
+        orgUser1.setPassword(PasswordHasher.hash("password123"));
         orgUser1.setPhone("555-111-2222");
         orgUser1.setDateJoined(dateFormat.parse("2022-05-10"));
         orgUser1.setRole(User.ROLE_ORGANIZATION);
@@ -166,7 +166,7 @@ public class DataSeeder {
         User orgUser2 = new User();
         orgUser2.setFullName("Community Builders Association");
         orgUser2.setEmail("info@communitybuilders.org");
-        orgUser2.setPassword("password123");
+        orgUser2.setPassword(PasswordHasher.hash("password123"));
         orgUser2.setPhone("555-333-4444");
         orgUser2.setDateJoined(dateFormat.parse("2022-03-15"));
         orgUser2.setRole(User.ROLE_ORGANIZATION);
@@ -174,7 +174,7 @@ public class DataSeeder {
         User orgUser3 = new User();
         orgUser3.setFullName("Tech For Good");
         orgUser3.setEmail("contact@techforgood.org");
-        orgUser3.setPassword("password123");
+        orgUser3.setPassword(PasswordHasher.hash("password123"));
         orgUser3.setPhone("555-555-6666");
         orgUser3.setDateJoined(dateFormat.parse("2022-07-22"));
         orgUser3.setRole(User.ROLE_ORGANIZATION);
@@ -182,7 +182,7 @@ public class DataSeeder {
         User orgUser4 = new User();
         orgUser4.setFullName("Animal Rescue Network");
         orgUser4.setEmail("help@animalrescue.org");
-        orgUser4.setPassword("password123");
+        orgUser4.setPassword(PasswordHasher.hash("password123"));
         orgUser4.setPhone("555-777-8888");
         orgUser4.setDateJoined(dateFormat.parse("2022-04-05"));
         orgUser4.setRole(User.ROLE_ORGANIZATION);
@@ -190,7 +190,7 @@ public class DataSeeder {
         User orgUser5 = new User();
         orgUser5.setFullName("Education For All");
         orgUser5.setEmail("info@educationforall.org");
-        orgUser5.setPassword("password123");
+        orgUser5.setPassword(PasswordHasher.hash("password123"));
         orgUser5.setPhone("555-999-0000");
         orgUser5.setDateJoined(dateFormat.parse("2022-06-12"));
         orgUser5.setRole(User.ROLE_ORGANIZATION);
@@ -212,30 +212,35 @@ public class DataSeeder {
         Volunteer volunteer1 = new Volunteer((int)userId1);
         volunteer1.setBio("I am passionate about environmental conservation and community service.");
         volunteer1.setXpPoints(250);
+        volunteer1.setTotalHours(42);
         volunteer1.setProfilePicPath("user1.jpg");
         volunteer1.setDateJoined(dateFormat.parse("2023-01-15"));
         
         Volunteer volunteer2 = new Volunteer((int)userId2);
         volunteer2.setBio("Education advocate and volunteer coordinator with 5 years experience.");
         volunteer2.setXpPoints(520);
+        volunteer2.setTotalHours(88);
         volunteer2.setProfilePicPath("user2.jpg");
         volunteer2.setDateJoined(dateFormat.parse("2023-02-28"));
         
         Volunteer volunteer3 = new Volunteer((int)userId3);
         volunteer3.setBio("Software developer interested in using technology for social good.");
         volunteer3.setXpPoints(150);
+        volunteer3.setTotalHours(26);
         volunteer3.setProfilePicPath("user3.jpg");
         volunteer3.setDateJoined(dateFormat.parse("2023-03-10"));
         
         Volunteer volunteer4 = new Volunteer((int)userId4);
         volunteer4.setBio("Healthcare professional with a passion for community wellbeing.");
         volunteer4.setXpPoints(350);
+        volunteer4.setTotalHours(60);
         volunteer4.setProfilePicPath("user4.jpg");
         volunteer4.setDateJoined(dateFormat.parse("2023-01-05"));
         
         Volunteer volunteer5 = new Volunteer((int)userId5);
         volunteer5.setBio("Student volunteer interested in environmental and animal welfare causes.");
         volunteer5.setXpPoints(80);
+        volunteer5.setTotalHours(14);
         volunteer5.setProfilePicPath("user5.jpg");
         volunteer5.setDateJoined(dateFormat.parse("2023-04-20"));
         
@@ -554,8 +559,6 @@ public class DataSeeder {
         cert1.setIssueDate(dateFormat.parse("2023-06-15"));
         cert1.setSkills("Environmental conservation, teamwork, waste management");
         cert1.setOrganizationName("Green Earth Initiative");
-        cert1.setOrganizationSignaturePath("signature_org1.jpg");
-        cert1.setVolunteerSignaturePath("signature_user1.jpg");
         cert1.setCertificatePath("certificate1.pdf");
         cert1.setVerified(true);
         cert1.setManual(false);
@@ -574,8 +577,6 @@ public class DataSeeder {
         cert2.setIssueDate(dateFormat.parse("2023-07-10"));
         cert2.setSkills("Teaching, coding, communication, mentorship");
         cert2.setOrganizationName("Tech For Good");
-        cert2.setOrganizationSignaturePath("signature_org3.jpg");
-        cert2.setVolunteerSignaturePath("signature_user2.jpg");
         cert2.setCertificatePath("certificate2.pdf");
         cert2.setVerified(true);
         cert2.setManual(false);
@@ -594,7 +595,6 @@ public class DataSeeder {
         cert3.setIssueDate(dateFormat.parse("2023-05-20"));
         cert3.setSkills("First aid, CPR, emergency response");
         cert3.setOrganizationName("Red Cross");
-        cert3.setVolunteerSignaturePath("signature_user4.jpg");
         cert3.setCertificatePath("certificate3.pdf");
         cert3.setVerified(false); // Pending verification
         cert3.setManual(true);
@@ -613,8 +613,6 @@ public class DataSeeder {
         cert4.setIssueDate(dateFormat.parse("2023-04-15"));
         cert4.setSkills("Tutoring, teaching, mathematics, science");
         cert4.setOrganizationName("Education For All");
-        cert4.setOrganizationSignaturePath("signature_org5.jpg");
-        cert4.setVolunteerSignaturePath("signature_user1.jpg");
         cert4.setCertificatePath("certificate4.pdf");
         cert4.setVerified(true); // Already verified
         cert4.setManual(true);

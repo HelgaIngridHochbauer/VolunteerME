@@ -16,7 +16,8 @@ import com.example.projectpmd_volunteerme.data.db.AppDatabase;
 import com.example.projectpmd_volunteerme.data.model.Organization;
 import com.example.projectpmd_volunteerme.data.model.User;
 import com.example.projectpmd_volunteerme.data.model.Volunteer;
-import com.example.projectpmd_volunteerme.utils.PreferenceManager;
+import com.example.projectpmd_volunteerme.util.PasswordHasher;
+import com.example.projectpmd_volunteerme.util.PreferenceManager;
 import com.google.android.material.textfield.TextInputEditText;
 
 import java.util.Date;
@@ -116,7 +117,7 @@ public class RegisterActivity extends AppCompatActivity {
             newUser.setFullName(fullName);
             newUser.setEmail(email);
             newUser.setPhone(phone);
-            newUser.setPassword(password);
+            newUser.setPassword(PasswordHasher.hash(password));
             newUser.setRole(role);
             newUser.setDateJoined(new Date());
             newUser.setLastLogin(new Date());
@@ -142,7 +143,7 @@ public class RegisterActivity extends AppCompatActivity {
                 }
             }
 
-            int finalUserId = (int) userId;
+            long finalUserId = userId;
             runOnUiThread(() -> {
                 if (userId > 0) {
                     Toast.makeText(RegisterActivity.this, "Registration successful", Toast.LENGTH_SHORT).show();

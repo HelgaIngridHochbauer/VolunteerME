@@ -2,23 +2,19 @@ package com.example.projectpmd_volunteerme;
 
 import com.example.projectpmd_volunteerme.data.dao.UserDao;
 import com.example.projectpmd_volunteerme.data.dao.VolunteerDao;
-import com.example.projectpmd_volunteerme.data.db.AppDatabase;
 import com.example.projectpmd_volunteerme.data.model.User;
 import com.example.projectpmd_volunteerme.data.model.Volunteer;
 
-import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.junit.MockitoJUnitRunner;
 
 import java.util.Date;
 
 import static org.junit.Assert.*;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyInt;
-import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -29,20 +25,10 @@ import static org.mockito.Mockito.when;
 public class UserAuthUnitTest {
 
     @Mock
-    private AppDatabase mockDatabase;
-
-    @Mock
     private UserDao mockUserDao;
 
     @Mock
     private VolunteerDao mockVolunteerDao;
-
-    @Before
-    public void setUp() {
-        // Set up mocks
-        when(mockDatabase.userDao()).thenReturn(mockUserDao);
-        when(mockDatabase.volunteerDao()).thenReturn(mockVolunteerDao);
-    }
 
     @Test
     public void testUserRegistration_Volunteer() {
@@ -102,7 +88,7 @@ public class UserAuthUnitTest {
         
         // Mock update last login
         mockUserDao.updateLastLogin(user.getId());
-        verify(mockUserDao).updateLastLogin(anyInt());
+        verify(mockUserDao).updateLastLogin(anyLong());
         
         // Check if user is volunteer and has volunteer record
         if (user.getRole().equals(User.ROLE_VOLUNTEER)) {

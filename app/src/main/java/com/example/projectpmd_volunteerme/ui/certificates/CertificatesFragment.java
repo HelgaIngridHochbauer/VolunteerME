@@ -18,7 +18,7 @@ import com.example.projectpmd_volunteerme.R;
 import com.example.projectpmd_volunteerme.data.db.AppDatabase;
 import com.example.projectpmd_volunteerme.data.model.Certificate;
 import com.example.projectpmd_volunteerme.data.model.Volunteer;
-import com.example.projectpmd_volunteerme.utils.PreferenceManager;
+import com.example.projectpmd_volunteerme.util.PreferenceManager;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
@@ -37,7 +37,7 @@ public class CertificatesFragment extends Fragment {
     private FloatingActionButton fabAddCertificate;
     private ExecutorService executorService;
     private PreferenceManager preferenceManager;
-    private int currentUserId;
+    private long currentUserId;
     private View emptyView;
 
     @Nullable

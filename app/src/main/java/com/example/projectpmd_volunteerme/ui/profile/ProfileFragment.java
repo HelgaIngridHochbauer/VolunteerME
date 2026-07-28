@@ -86,8 +86,7 @@ public class ProfileFragment extends Fragment {
         if (userId != -1) {
             loadUserData();
         } else {
-            // Use test data for development/preview
-            loadTestProfileData();
+            showSignedOutState();
         }
     }
 
@@ -201,34 +200,23 @@ public class ProfileFragment extends Fragment {
     }
 
     /**
-     * Load test profile data for development
+     * Shown when no user session is available
      */
-    private void loadTestProfileData() {
-        // Create a test user for preview
-        User testUser = new User();
-        testUser.setFullName("John Doe");
-        testUser.setEmail("john.doe@example.com");
-        testUser.setPhone("+1 234 567 890");
-        
-        // Set the data
-        tvFullName.setText(testUser.getFullName());
-        tvEmail.setText(testUser.getEmail());
-        tvPhone.setText(testUser.getPhone());
-        
-        tvRole.setText("Volunteer");
-        tvBio.setText("This is a test bio for preview purposes. Edit your bio to tell others about yourself!");
-        
-        // Set test stats
-        tvXp.setText("250");
-        tvHours.setText("32");
-        tvActivities.setText("5");
-        
-        // Set progress
-        progressXp.setProgress(45);
-        tvNextLevel.setText("45/100 XP to next level");
-        
-        // Set test bamboo level (level 3)
-        updateBambooAnimation(3);
+    private void showSignedOutState() {
+        tvFullName.setText(R.string.app_name);
+        tvEmail.setText("");
+        tvPhone.setText("");
+        tvRole.setText("");
+        tvBio.setText("Sign in to view your profile.");
+
+        tvXp.setText("0");
+        tvHours.setText("0");
+        tvActivities.setText("0");
+
+        progressXp.setProgress(0);
+        tvNextLevel.setText("0/100 XP to next level");
+
+        updateBambooAnimation(1);
     }
     
     /**

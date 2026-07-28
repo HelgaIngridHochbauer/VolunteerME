@@ -297,46 +297,49 @@ public class CertificateDetailActivity extends AppCompatActivity {
         document.add(new Paragraph("\nStatus:").setBold());
         document.add(new Paragraph(currentCertificate.isVerified() ? "Verified" : "Pending Verification"));
 
-        // Add signatures if available
-        if (currentCertificate.getOrganizationSignaturePath() != null || 
-            currentCertificate.getVolunteerSignaturePath() != null) {
+        // Add signatures, skipping any whose image file is unavailable
+        Table signatureTable = new Table(2).useAllAvailableWidth();
+        boolean hasSignature = false;
+
+        hasSignature |= addSignatureRow(signatureTable, "Organization Signature:",
+                currentCertificate.getOrganizationSignaturePath());
+        hasSignature |= addSignatureRow(signatureTable, "Volunteer Signature:",
+                currentCertificate.getVolunteerSignaturePath());
+
+        if (hasSignature) {
             document.add(new Paragraph("\nSignatures:").setBold());
-            
-            Table signatureTable = new Table(2).useAllAvailableWidth();
-            
-            if (currentCertificate.getOrganizationSignaturePath() != null) {
-                try {
-                    Bitmap orgSignature = BitmapFactory.decodeFile(currentCertificate.getOrganizationSignaturePath());
-                    ByteArrayOutputStream stream = new ByteArrayOutputStream();
-                    orgSignature.compress(Bitmap.CompressFormat.PNG, 100, stream);
-                    byte[] orgSignatureBytes = stream.toByteArray();
-                    
-                    Image orgSignatureImage = new Image(ImageDataFactory.create(orgSignatureBytes));
-                    orgSignatureImage.setWidth(UnitValue.createPercentValue(40));
-                    signatureTable.addCell(new Cell().add(new Paragraph("Organization Signature:")));
-                    signatureTable.addCell(new Cell().add(orgSignatureImage));
-                } catch (Exception e) {
-                    Log.e(TAG, "Error adding organization signature", e);
-                }
-            }
-            
-            if (currentCertificate.getVolunteerSignaturePath() != null) {
-                try {
-                    Bitmap volunteerSignature = BitmapFactory.decodeFile(currentCertificate.getVolunteerSignaturePath());
-                    ByteArrayOutputStream stream = new ByteArrayOutputStream();
-                    volunteerSignature.compress(Bitmap.CompressFormat.PNG, 100, stream);
-                    byte[] volunteerSignatureBytes = stream.toByteArray();
-                    
-                    Image volunteerSignatureImage = new Image(ImageDataFactory.create(volunteerSignatureBytes));
-                    volunteerSignatureImage.setWidth(UnitValue.createPercentValue(40));
-                    signatureTable.addCell(new Cell().add(new Paragraph("Volunteer Signature:")));
-                    signatureTable.addCell(new Cell().add(volunteerSignatureImage));
-                } catch (Exception e) {
-                    Log.e(TAG, "Error adding volunteer signature", e);
-                }
-            }
-            
             document.add(signatureTable);
+        }
+    }
+
+    /**
+     * Adds a signature image row to the table.
+     *
+     * @return true if the signature image was found and added
+     */
+    private boolean addSignatureRow(Table table, String label, String signaturePath) {
+        if (signaturePath == null) {
+            return false;
+        }
+
+        try {
+            Bitmap signature = BitmapFactory.decodeFile(signaturePath);
+            if (signature == null) {
+                Log.w(TAG, "Signature image not found: " + signaturePath);
+                return false;
+            }
+
+            ByteArrayOutputStream stream = new ByteArrayOutputStream();
+            signature.compress(Bitmap.CompressFormat.PNG, 100, stream);
+
+            Image signatureImage = new Image(ImageDataFactory.create(stream.toByteArray()));
+            signatureImage.setWidth(UnitValue.createPercentValue(40));
+            table.addCell(new Cell().add(new Paragraph(label)));
+            table.addCell(new Cell().add(signatureImage));
+            return true;
+        } catch (Exception e) {
+            Log.e(TAG, "Error adding signature: " + label, e);
+            return false;
         }
     }
 

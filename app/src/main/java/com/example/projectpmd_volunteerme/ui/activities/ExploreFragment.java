@@ -23,9 +23,6 @@ import com.example.projectpmd_volunteerme.R;
 import com.example.projectpmd_volunteerme.data.db.AppDatabase;
 import com.example.projectpmd_volunteerme.data.model.OnlineVolunteerActivity;
 import com.example.projectpmd_volunteerme.data.model.VolunteeringActivity;
-import com.example.projectpmd_volunteerme.data.network.ApiClient;
-import com.example.projectpmd_volunteerme.data.network.GoogleSearchService;
-import com.example.projectpmd_volunteerme.data.network.SearchResponse;
 import com.example.projectpmd_volunteerme.util.PreferenceManager;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.google.android.material.textfield.TextInputEditText;
@@ -36,19 +33,12 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
-
 /**
  * Explore fragment for finding volunteering activities
  */
 public class ExploreFragment extends Fragment {
 
     private static final String TAG = "ExploreFragment";
-    private static final String API_KEY = "YOUR_GOOGLE_API_KEY"; // Replace with your Google API key
-    private static final String SEARCH_ENGINE_ID = "YOUR_SEARCH_ENGINE_ID"; // Replace with your Custom Search Engine ID
-    private static final int NUM_RESULTS = 10;
     
     private long userId;
     private SearchView svSearch;
@@ -65,7 +55,6 @@ public class ExploreFragment extends Fragment {
     private ExecutorService executorService;
     private OnlineActivityAdapter onlineAdapter;
     private VolunteeringActivityAdapter activityAdapter;
-    private GoogleSearchService searchService;
     private PreferenceManager preferenceManager;
 
     @Override
@@ -74,9 +63,6 @@ public class ExploreFragment extends Fragment {
         executorService = Executors.newSingleThreadExecutor();
         preferenceManager = new PreferenceManager(requireContext());
         userId = preferenceManager.getUserId();
-        
-        // Initialize the search service
-        searchService = ApiClient.getGoogleSearchService();
     }
 
     @Nullable
@@ -228,13 +214,13 @@ public class ExploreFragment extends Fragment {
     }
     
     /**
-     * Search for volunteering activities online using Google Custom Search API
+     * Build web-search suggestion cards for volunteering opportunities.
+     * Each card links to a pre-built Google search so users can explore
+     * real opportunities in their area from within the app.
      */
     private void searchOnlineVolunteerActivities(String query, String location) {
-        // Since the Google API client is giving dependency issues, let's use a simpler approach
-        // Create mock data based on the search query and location
-        List<OnlineVolunteerActivity> mockActivities = generateMockResults(query, location);
-        updateOnlineActivitiesList(mockActivities);
+        List<OnlineVolunteerActivity> suggestions = generateWebSearchSuggestions(query, location);
+        updateOnlineActivitiesList(suggestions);
         
         // Also open a Google search in browser for the real results
         if (getContext() != null) {
@@ -248,13 +234,12 @@ public class ExploreFragment extends Fragment {
     }
     
     /**
-     * Generate mock results based on search parameters
-     * In a production app, this would be replaced with actual API data
+     * Generate search suggestion cards that link out to web searches
+     * for volunteering opportunities matching the query and location.
      */
-    private List<OnlineVolunteerActivity> generateMockResults(String query, String location) {
+    private List<OnlineVolunteerActivity> generateWebSearchSuggestions(String query, String location) {
         List<OnlineVolunteerActivity> activities = new ArrayList<>();
-        
-        // Create some realistic looking mock data
+
         activities.add(new OnlineVolunteerActivity(
                 "Volunteering opportunity: " + query + " in " + location,
                 "https://www.google.com/search?q=volunteer+" + Uri.encode(query) + "+in+" + Uri.encode(location),

@@ -13,6 +13,7 @@ import com.example.projectpmd_volunteerme.R;
 import com.example.projectpmd_volunteerme.data.db.AppDatabase;
 import com.example.projectpmd_volunteerme.data.model.User;
 import com.example.projectpmd_volunteerme.data.model.Volunteer;
+import com.example.projectpmd_volunteerme.util.PasswordHasher;
 import com.example.projectpmd_volunteerme.util.PreferenceManager;
 import com.google.android.material.textfield.TextInputEditText;
 
@@ -67,7 +68,7 @@ public class LoginActivity extends AppCompatActivity {
         executorService.execute(() -> {
             try {
                 AppDatabase db = AppDatabase.getInstance(getApplicationContext());
-                User user = db.userDao().login(email, password);
+                User user = db.userDao().login(email, PasswordHasher.hash(password));
                 
                 if (user != null) {
                     // Update last login timestamp

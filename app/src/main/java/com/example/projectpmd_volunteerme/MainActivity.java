@@ -10,8 +10,6 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.example.projectpmd_volunteerme.data.db.AppDatabase;
 import com.example.projectpmd_volunteerme.data.model.User;
-import com.example.projectpmd_volunteerme.data.model.Volunteer;
-import com.example.projectpmd_volunteerme.data.model.Organization;
 import com.example.projectpmd_volunteerme.ui.activities.ExploreFragment;
 import com.example.projectpmd_volunteerme.ui.activities.HomeFragment;
 import com.example.projectpmd_volunteerme.ui.auth.LoginActivity;
@@ -57,116 +55,34 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         
-        // For testing, create test users based on the ID
-        if (currentUserId == 1) {
-            // Test volunteer user
-            currentUser = createTestVolunteerUser();
-            setupVolunteerNavigation();
-            // Set the default fragment
-            loadFragment(new HomeFragment());
-        } else if (currentUserId == 2) {
-            // Test organization user
-            currentUser = createTestOrganizationUser();
-            setupOrganizationNavigation();
-            // Set the default fragment
-            loadFragment(new ProfileFragment());
-        } else {
-            // For real users, load from database
-            executorService.execute(() -> {
-                try {
-                    AppDatabase db = AppDatabase.getInstance(getApplicationContext());
-                    User user = db.userDao().getUserByIdSync(currentUserId);
-                    
-                    runOnUiThread(() -> {
-                        if (user != null) {
-                            currentUser = user;
-                            if (user.isVolunteer()) {
-                                setupVolunteerNavigation();
-                                loadFragment(new HomeFragment());
-                            } else if (user.isOrganization()) {
-                                setupOrganizationNavigation();
-                                loadFragment(new ProfileFragment());
-                            }
-                        } else {
-                            Toast.makeText(MainActivity.this, "User not found", Toast.LENGTH_SHORT).show();
-                            finish();
+        executorService.execute(() -> {
+            try {
+                AppDatabase db = AppDatabase.getInstance(getApplicationContext());
+                User user = db.userDao().getUserByIdSync(currentUserId);
+
+                runOnUiThread(() -> {
+                    if (user != null) {
+                        currentUser = user;
+                        if (user.isVolunteer()) {
+                            setupVolunteerNavigation();
+                            loadFragment(new HomeFragment());
+                        } else if (user.isOrganization()) {
+                            setupOrganizationNavigation();
+                            loadFragment(new ProfileFragment());
                         }
-                    });
-                } catch (Exception e) {
-                    e.printStackTrace();
-                    runOnUiThread(() -> {
-                        Toast.makeText(MainActivity.this, "Error loading user: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(MainActivity.this, "User not found", Toast.LENGTH_SHORT).show();
                         finish();
-                    });
-                }
-            });
-        }
-    }
-    
-    /**
-     * Create a test volunteer user
-     */
-    private User createTestVolunteerUser() {
-        // Create the base User object
-        User user = new User();
-        user.setId(1);
-        user.setEmail("volunteer@test.com");
-        user.setFullName("Test Volunteer");
-        user.setPhone("123-456-7890");
-        user.setRole(User.ROLE_VOLUNTEER);
-        
-        // Create a Volunteer record for this user
-        ExecutorService executor = Executors.newSingleThreadExecutor();
-        executor.execute(() -> {
-            AppDatabase db = AppDatabase.getInstance(this);
-            
-            // Check if volunteer exists
-            Volunteer volunteer = db.volunteerDao().getVolunteerByUserIdSync(user.getId());
-            
-            // Create volunteer profile if it doesn't exist
-            if (volunteer == null) {
-                volunteer = new Volunteer(user.getId());
-                volunteer.setBio("I am a volunteer interested in environmental conservation.");
-                volunteer.setXpPoints(250); // Level 2 bamboo
-                volunteer.setTotalHours(45);
-                db.volunteerDao().insert(volunteer);
+                    }
+                });
+            } catch (Exception e) {
+                e.printStackTrace();
+                runOnUiThread(() -> {
+                    Toast.makeText(MainActivity.this, "Error loading user: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    finish();
+                });
             }
         });
-        executor.shutdown();
-        
-        return user;
-    }
-    
-    /**
-     * Create a test organization user
-     */
-    private User createTestOrganizationUser() {
-        // Create the base User object
-        User user = new User();
-        user.setId(2);
-        user.setEmail("org@test.com");
-        user.setFullName("Green Earth Organization");
-        user.setPhone("987-654-3210");
-        user.setRole(User.ROLE_ORGANIZATION);
-        
-        // Create an Organization record for this user
-        ExecutorService executor = Executors.newSingleThreadExecutor();
-        executor.execute(() -> {
-            AppDatabase db = AppDatabase.getInstance(this);
-            
-            // Check if organization exists
-            Organization organization = db.organizationDao().getOrganizationByUserIdSync(user.getId());
-            
-            // Create organization profile if it doesn't exist
-            if (organization == null) {
-                organization = new Organization(user.getId(), "Green Earth Organization", "123 Main St");
-                organization.setDescription("We are dedicated to environmental conservation projects.");
-                db.organizationDao().insert(organization);
-            }
-        });
-        executor.shutdown();
-        
-        return user;
     }
     
     /**

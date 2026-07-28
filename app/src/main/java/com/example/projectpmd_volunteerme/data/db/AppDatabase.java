@@ -7,7 +7,6 @@ import androidx.room.Room;
 import androidx.room.RoomDatabase;
 import androidx.room.TypeConverters;
 
-import com.example.projectpmd_volunteerme.data.dao.ActivityDao;
 import com.example.projectpmd_volunteerme.data.dao.CertificateDao;
 import com.example.projectpmd_volunteerme.data.dao.OrganizationDao;
 import com.example.projectpmd_volunteerme.data.dao.PinnedActivityDao;
@@ -15,7 +14,6 @@ import com.example.projectpmd_volunteerme.data.dao.UserActivityDao;
 import com.example.projectpmd_volunteerme.data.dao.UserDao;
 import com.example.projectpmd_volunteerme.data.dao.VolunteerDao;
 import com.example.projectpmd_volunteerme.data.dao.VolunteeringActivityDao;
-import com.example.projectpmd_volunteerme.data.model.Activity;
 import com.example.projectpmd_volunteerme.data.model.Certificate;
 import com.example.projectpmd_volunteerme.data.model.Organization;
 import com.example.projectpmd_volunteerme.data.model.PinnedActivity;
@@ -32,7 +30,6 @@ import com.example.projectpmd_volunteerme.data.model.VolunteeringActivity;
         User.class,
         Volunteer.class,
         Organization.class,
-        Activity.class,
         VolunteeringActivity.class,
         UserActivity.class,
         Certificate.class,
@@ -54,7 +51,6 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract UserActivityDao userActivityDao();
     public abstract CertificateDao certificateDao();
     public abstract VolunteerDao volunteerDao();
-    public abstract ActivityDao activityDao();
     public abstract PinnedActivityDao pinnedActivityDao();
 
     /**
@@ -62,7 +58,6 @@ public abstract class AppDatabase extends RoomDatabase {
      */
     public static synchronized AppDatabase getInstance(Context context) {
         if (instance == null) {
-            // Force database recreation and seed data
             instance = Room.databaseBuilder(
                     context.getApplicationContext(),
                     AppDatabase.class,
@@ -70,10 +65,9 @@ public abstract class AppDatabase extends RoomDatabase {
                     .fallbackToDestructiveMigration()
                     .allowMainThreadQueries()
                     .build();
-            
-            // Seed the database
-            DataSeeder seeder = new DataSeeder(context.getApplicationContext());
-            seeder.seedDatabase();
+
+            // Seed demo data on first launch (no-op if data already exists)
+            new DataSeeder(instance).seedDatabase();
         }
         return instance;
     }
